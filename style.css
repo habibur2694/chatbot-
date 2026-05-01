@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #e9f2ff, #f8fbff);
+  color: #132238;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.chat-card {
+  width: min(920px, 100%);
+  height: min(760px, 92vh);
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(31, 56, 88, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 22px;
+  background: #1b4d89;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.chat-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.chat-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.status {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 22px;
+  overflow-y: auto;
+  background: #f5f8fc;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 15px;
+}
+
+.bot .bubble {
+  background: #ffffff;
+  border: 1px solid #dfe9f5;
+  border-bottom-left-radius: 6px;
+}
+
+.user .bubble {
+  background: #1b4d89;
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid #e3ebf4;
+  background: #ffffff;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid #cfdced;
+  border-radius: 16px;
+  padding: 14px 15px;
+  font: inherit;
+  outline: none;
+  max-height: 130px;
+}
+
+textarea:focus {
+  border-color: #1b4d89;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  background: #1b4d89;
+  color: #ffffff;
+  padding: 0 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 0;
+  }
+
+  .chat-card {
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .chat-header {
+    padding: 18px;
+  }
+
+  .chat-header h1 {
+    font-size: 23px;
+  }
+
+  .bubble {
+    max-width: 90%;
+  }
+
+  .chat-form {
+    padding: 12px;
+  }
+
+  button {
+    padding: 0 16px;
+  }
+}
